@@ -1,0 +1,180 @@
+/* 1. Quitamos los márgenes por defecto del navegador y el scroll molesto */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Esto oculta las barras de scroll por completo */
+}
+
+/* 2. Forzamos al contenedor del mapa a ocupar exactamente toda la pantalla */
+#map {
+    width: 100vw;     /* 100% del ancho de la ventana visual */
+    height: 100vh;    /* 100% del alto de la ventana visual */
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilo para el título superior */
+#header {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000; /* Asegura que esté sobre el mapa */
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+#header h1 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+/* Estilo del contenedor de la leyenda */
+.legend {
+    background: white;          /* Fondo blanco */
+    padding: 10px;
+    line-height: 24px;          /* Espacio entre líneas */
+    color: #333;
+    border-radius: 5px;
+    border: 2px solid rgba(0,0,0,0.2);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 13px;
+    min-width: 150px;           /* Ancho mínimo */
+}
+
+/* Estilo de los cuadritos de color */
+.legend i {
+    width: 20px;
+    height: 12px;
+    float: left;
+    margin-right: 10px;
+    margin-top: 6px;           /* Alineación vertical */
+    border: 1px solid #000;    /* Borde fino para resaltar sobre el blanco */
+}
+
+/* Esto fuerza que el cuadro sea blanco y visible */
+.info.legend {
+    background: white !important; /* El !important asegura que nada lo sobreescriba */
+    padding: 10px;
+    line-height: 20px;
+    color: #333;
+    border-radius: 5px;
+    border: 2px solid rgba(0,0,0,0.2);
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    font-family: Arial, sans-serif;
+}
+
+.legend i {
+    width: 18px;
+    height: 12px;
+    float: left;
+    margin-right: 8px;
+    opacity: 0.8;
+    border: 2px solid; /* Aumentamos a 2px para que el borde rojo resalte */
+}
+
+/* Contenedor base para todos los iconos de la leyenda */
+.legend i {
+    width: 18px;
+    height: 12px;
+    float: left; /* Mantenemos el float para que el texto fluya al lado */
+    margin-right: 8px;
+    margin-top: 4px; /* Ajusta este valor si el texto no queda centrado */
+    opacity: 0.8;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Ajuste específico para que los bordes y polígonos midan lo mismo */
+.legend i[style*="background: transparent"] {
+    box-sizing: border-box; /* Asegura que el borde de 2px no agrande el cuadro */
+}
+
+/* Líneas para Vías y Ríos */
+.legend i.linea {
+    height: 0px;
+    border: none;
+    border-top: 3px solid;
+    margin-top: 9px; /* Un poco más de margen superior para centrar la línea fina */
+}
+.etiqueta-mapa {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-weight: bold;
+    color: #333;
+    font-size: 10px;
+    text-shadow: 0 0 3px #fff; /* Esto hace que el número sea legible sobre cualquier color */
+}
+.etiqueta-mapa {
+    display: block !important;
+    visibility: visible !important;
+    color: #000000 !important; /* Fuerza el color negro para probar */
+}
+.etiqueta-mapa {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #2c3e50 !important; /* Gris oscuro/Azulado para lotes */
+    font-weight: bold;
+    font-size: 9px;
+    text-shadow: 1px 1px 1px #fff;
+}
+
+/* Añade esto a tu estilo.css */
+svg textPath {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    font-family: Arial, sans-serif;
+}
+
+.etiqueta-lote {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #062e08;               /* Color más oscuro para resaltar */
+    font-size: 13px !important; /* AUMENTADO: de 9px a 14px */
+    font-weight: bold;
+    text-shadow: 
+        1px 1px 0px #fff, 
+       -1px -1px 0px #fff, 
+        1px -1px 0px #fff, 
+       -1px 1px 0px #fff;      /* Halo blanco más grueso para legibilidad */
+}
+
+.etiqueta-manzano {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #b35900;          /* Color ocre/marrón para diferenciarlo de lotes y vías */
+    font-size: 18px !important; /* Texto grande */
+    font-weight: 900;        /* Extra negrita */
+    letter-spacing: 1px;
+    text-shadow: 
+        2px 2px 0px #fff, 
+       -2px -2px 0px #fff;    /* Halo blanco más fuerte */
+}
+
+.popup-catastro table tr:nth-child(even) {
+    background-color: #f9f9f9; /* Filas alternas de color */
+}
+
+.popup-catastro table td {
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    padding: 5px;
+}

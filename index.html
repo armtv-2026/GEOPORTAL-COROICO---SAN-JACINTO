@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAM Coroico Geoportal - Área Urbana San Jacinto</title>
+
+    <!-- 1. Estilos (CSS) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-measure/dist/leaflet-measure.css">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+    <div id="header">
+        <h1>GAMC Geoportal - Área Urbana San Jacinto</h1>
+    </div>
+
+    <div id="map"></div>
+
+    <!-- 2. Scripts (JS) - ORDEN CORREGIDO -->
+    
+    <!-- PRIMERO: La base de Leaflet (Define la variable L) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- SEGUNDO: El plugin de etiquetas (Ahora que L ya existe) -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-textpath@1.2.3/leaflet.textpath.min.js"></script>
+    
+    <!-- TERCERO: Otros complementos (Medición, etc.) -->
+    <script src="https://unpkg.com/leaflet-measure/dist/leaflet-measure.js"></script>
+    
+    <!-- CUARTO: Tu lógica de Coroico -->
+    <script src="js/main.js"></script>
+
+    <!-- NOTA: He eliminado el polyfill.io porque está roto y ya no lo necesitas -->
+
+</body>
+</html>
